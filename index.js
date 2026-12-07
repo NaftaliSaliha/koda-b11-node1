@@ -13,33 +13,53 @@ if (fs.existsSync("Music")) {
     })
 }
 
-const songs = [
-    { artist: "Dua Lipa", song: "Levitating" },
-    { artist: "Dua Lipa", song: "Dance The Night" },
-    { artist: "Dua Lipa", song: "Training Season" },
-    { artist: "Dua Lipa", song: "One Kiss" },
-    { artist: "Dua Lipa", song: "Houdini" },
-    { artist: "Justin Bieber", song: "Sorry" },
-    { artist: "Justin Bieber", song: "Stay" },
-    { artist: "Justin Bieber", song: "One Time" },
-    { artist: "Justin Bieber", song: "Baby" },
-    { artist: "Justin Bieber", song: "That Should Be Me" },
-    { artist: "Taylor Swift", song: "Cruel Summer" },
-    { artist: "Taylor Swift", song: "Blank Space" },
-    { artist: "Taylor Swift", song: "Love Story" },
-    { artist: "Taylor Swift", song: "Lover" },
-    { artist: "Taylor Swift", song: "Shake It Off" },
+const file = [
+    {
+        artist: "Dua Lipa",
+        songs: [
+            "Levitating",
+            "Dance The Night",
+            "Training Season",
+            "One Kiss",
+            "Houdini"
+        ]
+    },
+    {
+        artist: "Justin Bieber",
+        songs: [
+            "Sorry",
+            "Stay",
+            "One Time",
+            "Baby",
+            "That Should Be Me"
+        ]
+    },
+    {
+        artist: "Taylor Swift",
+        songs: [
+            "Cruel Summer",
+            "Blank Space",
+            "Love Story",
+            "Lover",
+            "Shake It Off"
+        ]
+    }
 ]
 
-songs.forEach((element) => {
-    const musicFile = element.artist.concat(" - ", element.song, ".mp3")
-    const filePath = path.join("Music", musicFile)
+file.forEach((element) => {
+    const musicFile = element.songs.map((song) => {
+        return element.artist.concat(" - ", song, ".mp3")
+    })
 
-    fs.writeFile(filePath, "", (err) => {
-        if (err) {
-            console.error("Error:", err);
-        } else {
-            console.log("Created: ".concat(musicFile))
-        }
+    musicFile.forEach((song) => {
+        const filePath = path.join("Music", song)
+
+        fs.writeFile(filePath, "", (err) => {
+            if (err) {
+                console.error("Error:", err)
+            } else {
+                console.log("Created: ".concat(song))
+            }
+        })
     })
 })
