@@ -1,13 +1,17 @@
 const fs = require("node:fs")
 const path = require('node:path')
 
-fs.mkdir("Music", (err) => {
-    if (err) {
-        console.error("Error:", err)
-    } else {
-        console.log("Success")
-    }
-})
+if (fs.existsSync("Music")) {
+    console.error("Directory already exist")
+} else {
+    fs.mkdir("Music", (err) => {
+        if (err) {
+            console.error("Error:", err)
+        } else {
+            console.log("Success")
+        }
+    })
+}
 
 const songs = [
     { artist: "Dua Lipa", song: "Levitating" },
@@ -28,14 +32,14 @@ const songs = [
 ]
 
 songs.forEach((element) => {
-    const musicFile = element.artist + " - " + element.song + ".mp3"
+    const musicFile = element.artist.concat(" - ", element.song, ".mp3")
     const filePath = path.join("Music", musicFile)
 
     fs.writeFile(filePath, "", (err) => {
         if (err) {
-            console.error("Error:", err)
+            console.error("Error:", err);
         } else {
-            console.log("Created: " + musicFile)
+            console.log("Created: ".concat(musicFile))
         }
     })
 })
